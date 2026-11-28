@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0f172a">
+  <title>부뜬고 통합시스템</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0f172a;
+    }
+    #app-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+    /* 구글 Apps Script 상단 안내 배너(약 44px)를 화면 위로 밀어 숨김 */
+    #gas-frame {
+      position: absolute;
+      top: -44px;
+      left: 0;
+      width: 100%;
+      height: calc(100% + 44px);
+      border: none;
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body>
+  <div id="app-wrapper">
+    <iframe
+      id="gas-frame"
+      src="https://script.google.com/macros/s/AKfycbwXTy6iDy3Bw-FumiCNz1hL-fv3FchoZOLeBi9UpP_0v9OGXpiU9GH7Ahq4EKY4CLf9wQ/exec"
+      allow="camera; microphone; geolocation; clipboard-read; clipboard-write"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.log('SW registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
