@@ -29,13 +29,13 @@
       height: 100dvh;
       overflow: hidden;
     }
-    /* 구글 Apps Script 상단 안내 배너(약 44px)를 화면 위로 밀어 숨김 */
+    /* 상단 잘림 방지를 위해 0px로 초기화 (배너가 보일 경우 -28px ~ -34px로 미세 조정) */
     #gas-frame {
       position: absolute;
-      top: -44px;
+      top: 0px;
       left: 0;
       width: 100%;
-      height: calc(100% + 44px);
+      height: 100%;
       border: none;
       background-color: #f1f5f9;
     }
